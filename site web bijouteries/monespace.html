@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon espace - Luxury Jewelry</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+}
+
+header {
+  background: white;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header h1 {
+  color: #c9a24d;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lang-selector {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 15px 50px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.03);
+}
+
+nav a {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #c9a24d;
+}
+
+.profile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 50px;
+}
+
+.page-title {
+  color: #c9a24d;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.info-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.info-card h2 {
+  color: #c9a24d;
+  margin-bottom: 20px;
+  font-size: 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label { font-weight: 600; color: #555; }
+.info-value { color: #333; }
+
+.role-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.role-admin { background: #ffe6e6; color: #e74c3c; }
+.role-client { background: #e6f7ff; color: #1890ff; }
+
+.panier-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.panier-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.panier-item-info {
+  flex: 1;
+}
+
+.panier-item-info h3 {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.panier-item-info p {
+  color: #c9a24d;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.panier-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+.quantity-control button {
+  background: #c9a24d;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.quantity-control span {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.panier-total {
+  background: #f0f0f0;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  text-align: right;
+}
+
+.panier-total h3 {
+  color: #333;
+  font-size: 24px;
+}
+
+.panier-total .montant {
+  color: #c9a24d;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: #c9a24d;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s;
+  margin-right: 10px;
+}
+
+.btn-primary:hover {
+  background: #b08d3a;
+}
+
+.btn-danger {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+.actions-card {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.stat-card .value {
+  color: #c9a24d;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.admin-grid button {
+  padding: 20px;
+  background: white;
+  color: #333;
+  border: 2px solid #c9a24d;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.admin-grid button:hover {
+  background: #c9a24d;
+  color: white;
+  transform: translateY(-5px);
+}
+
+.commande-item {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.commande-item h3 {
+  color: #c9a24d;
+  margin: 0 0 10px 0;
+}
+
+.commande-item p {
+  margin: 5px 0;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .profile-container { padding: 20px; }
+  .panier-item { flex-direction: column; text-align: center; }
+  header { padding: 15px 20px; }
+  nav { padding: 15px 20px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header> 
+  <h1><a href="page.html" style="color: #c9a24d; text-decoration: none;">Luxury Jewelry</a></h1>
+  <div class="header-right">
+    <select class="lang-selector" onchange="setLanguage(this.value)">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+  </div>
+</header>
+
+<nav> 
+  <a href="page.html" data-i18n="accueil">Accueil</a> 
+  <a href="boutique.html" data-i18n="Catégories">Catégories</a> 
+  <a href="monespace.html" data-i18n="monEspace">Mon espace</a> 
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="profile-container">
+  <h1 class="page-title" id="pageTitle">Mon espace</h1>
+
+  <div class="info-card">
+    <h2>Informations </h2>
+    <div class="info-row">
+      <span class="info-label">Email :</span>
+      <span class="info-value" id="userEmail"></span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Rôle :</span>
+      <span class="info-value">
+        <span id="userRole" class="role-badge"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Panier CLIENT -->
+  <div class="info-card" id="cartSection">
+    <h2> Mon panier (<span id="panierCount">0</span> article(s))</h2>
+    <div id="panierContent"></div>
+  </div>
+
+  <!-- Commandes CLIENT -->
+  <div class="info-card" id="commandesSection" style="display:none;">
+    <h2> Mes commandes</h2>
+    <div id="commandesContent"></div>
+  </div>
+
+  <!-- Actions CLIENT -->
+  <div class="info-card actions-card" id="actionsSection">
+    <button class="btn-primary" onclick="window.location.href='boutique.html'">
+      Continuer mes achats
+    </button>
+    <button class="btn-primary" onclick="passerCommande()">
+      Passer la commande
+    </button>
+    <button class="btn-danger" onclick="handleLogout()">
+      Déconnexion
+    </button>
+  </div>
+
+  <!-- Dashboard ADMIN -->
+  <div class="info-card" id="adminDashboard" style="display:none;">
+    <h2>Dashboard Admin</h2>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Montres</h3>
+        <div class="value" id="totalMontres">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Bagues</h3>
+        <div class="value" id="totalBagues">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Colliers</h3>
+        <div class="value" id="totalColliers">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Bracelets</h3>
+        <div class="value" id="totalBracelets">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Commandes Client</h3>
+        <div class="value" id="totalCommandes">0</div>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <!--<button onclick="location.href='montre.html'"> Gérer Montres</button>
+      <button onclick="location.href='bague.html'"> Gérer Bagues</button>
+      <button onclick="location.href='collier.html'"> Gérer Colliers</button>
+      <button onclick="location.href='bracelet.html'"> Gérer Bracelets</button>
+      <button onclick="location.href='boucle.html'"> Gérer la nouvelle catégorie</button>
+      <button onclick="location.href='boutique.html'"> Voir la Boutique</button>
+      <button onclick="location.href='categories.html'"> Gérer Catégories</button>-->
+      <button onclick="location.href='dashboard.html'"> Gérer le dashboard</button>
+      <button onclick="afficherCommandesAdmin()"> Voir Commandes</button>
+      <!--<button onclick="afficherCommandesAdmin()">📦 Voir Commandes</button>-->
+      <button class="btn-danger" onclick="handleLogout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Commandes ADMIN -->
+  <div class="info-card" id="adminCommandesSection" style="display:none;">
+    <h2> Toutes les commandes clients</h2>
+    <div id="adminCommandesContent"></div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="authentification.js"></script>
+<script src="panier.js"></script>
+<script src="commande.js"></script>
+
+<script>
+const user = requireAuth();
+
+document.getElementById("userEmail").textContent = user.email;
+const roleElement = document.getElementById("userRole");
+roleElement.textContent = user.role.toUpperCase();
+roleElement.classList.add(user.role === "admin" ? "role-admin" : "role-client");
+
+const pageTitle = document.getElementById("pageTitle");
+const cartSection = document.getElementById("cartSection");
+const commandesSection = document.getElementById("commandesSection");
+const actionsSection = document.getElementById("actionsSection");
+const adminDashboard = document.getElementById("adminDashboard");
+
+// ADMIN
+if (user.role === "admin") {
+  cartSection.style.display = "none";
+  //commandesSection.style.display = "none";
+  actionsSection.style.display = "none";
+  adminDashboard.style.display = "block";
+  pageTitle.textContent = "Mon espace — Admin";
+
+  let montres = localStorage.getItem("montres");
+  montres = montres ? JSON.parse(montres) : [];
+  
+  let bagues = localStorage.getItem("bagues");
+  bagues = bagues ? JSON.parse(bagues) : [];
+  
+  let colliers = localStorage.getItem("colliers");
+  colliers = colliers ? JSON.parse(colliers) : [];
+  
+  let bracelets = localStorage.getItem("bracelets");
+  bracelets = bracelets ? JSON.parse(bracelets) : [];
+  
+  let commandes = getToutesCommandes();
+
+  document.getElementById("totalMontres").textContent = montres.length;
+  document.getElementById("totalBagues").textContent = bagues.length;
+  document.getElementById("totalColliers").textContent = colliers.length;
+  document.getElementById("totalBracelets").textContent = bracelets.length;
+  document.getElementById("totalCommandes").textContent = commandes.length;
+}
+
+// CLIENT
+if (user.role === "client") {
+  adminDashboard.style.display = "none";
+  cartSection.style.display = "block";
+  commandesSection.style.display = "block";
+  actionsSection.style.display = "flex";
+  
+  afficherPanier();
+  afficherCommandesClient();
+}
+
+function afficherPanier() {
+  const panier = getPanier();
+  const panierContent = document.getElementById('panierContent');
+  const panierCount = document.getElementById('panierCount');
+  
+  panierCount.textContent = compterArticles();
+  
+  if (panier.length === 0) {
+    panierContent.innerHTML = '<p style="text-align:center;color:#999;padding:40px 0;">Votre panier est vide</p>';
+    return;
+  }
+  
+ let html = '';
+  for (let i = 0; i < panier.length; i++) {
+    const item = panier[i];
+    html += '<div class="panier-item">';
+    html += '<img src="' + item.image + '" alt="' + item.name + '">';
+    html += '<div class="panier-item-info">';
+    html += '<h3>' + item.name + '</h3>';
+    html += '<p>' + item.price + ' DH</p>';
+    html += '<small style="color: #999;">' + item.categorie + '</small>';
+    html += '</div>';
+    html += '<div class="panier-item-actions">';
+    html += '<div class="quantity-control">';
+    html += '<button onclick="modifierQuantitePanier(' + item.id + ', ' + (item.quantite - 1) + ')">-</button>';
+    html += '<span>' + item.quantite + '</span>';
+    html += '<button onclick="modifierQuantitePanier(' + item.id + ', ' + (item.quantite + 1) + ')">+</button>';
+    html += '</div>';
+    html += '<button class="delete-btn" onclick="supprimerPanier(' + item.id + ')">🗑️</button>';
+    html += '</div>';
+    html += '</div>';
+  }
+  
+  const total = calculerTotal();
+  html += '<div class="panier-total">';
+  html += '<h3>Total</h3>';
+  html += '<div class="montant">' + total.toFixed(2) + ' DH</div>';
+  html += '</div>';
+  
+  panierContent.innerHTML = html;
+}
+
+function afficherCommandesClient() {
+  const commandes = getCommandesUtilisateur(user.email);
+  const commandesContent = document.getElementById('commandesContent');
+  
+  if (commandes.length === 0) {
+    commandesContent.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;">Aucune commande</p>';
+    return;
+  }
+  
+  let html = '';
+  for (let i = 0; i < commandes.length; i++) {
+    const cmd = commandes[i];
+    html += '<div class="commande-item">';
+    html += '<h3>Commande ' + cmd.numero + '</h3>';
+    html += '<p><strong>Date :</strong> ' + cmd.date + '</p>';
+    html += '<p><strong>Articles :</strong> ' + cmd.nbArticles + '</p>';
+    html += '<p><strong>Total :</strong> ' + cmd.total.toFixed(2) + ' DH</p>';
+    html += '</div>';
+  }
+  
+  commandesContent.innerHTML = html;
+}
+
+function afficherCommandesAdmin() {
+  const adminCommandesSection = document.getElementById('adminCommandesSection');
+  adminCommandesSection.style.display = 'block';
+  
+  const commandes = getToutesCommandes();
+  const adminCommandesContent = document.getElementById('adminCommandesContent');
+  
+  if (commandes.length === 0) {
+    adminCommandesContent.innerHTML = '<p style="text-align:center;color:#999;padding:20px 0;">Aucune commande</p>';
+    return;
+  }
+  
+  let html = '';
+  for (let i = 0; i < commandes.length; i++) {
+    const cmd = commandes[i];
+    
+    // Couleur selon statut
+    let couleurStatut = '#856404';
+    if (cmd.statut === 'Livrée') couleurStatut = '#155724';
+    if (cmd.statut === 'Annulée') couleurStatut = '#721c24';
+    
+    html += '<div class="commande-item">';
+    html += '<h3>Commande ' + cmd.numero + '</h3>';
+    html += '<p><strong>Client :</strong> ' + cmd.email + '</p>';
+    html += '<p><strong>Date :</strong> ' + cmd.date + '</p>';
+    html += '<p><strong>Articles :</strong> ' + cmd.nbArticles + '</p>';
+    html += '<p><strong>Total :</strong> ' + cmd.total.toFixed(2) + ' DH</p>';
+    html += '<p><strong>Statut :</strong> <span style="color:' + couleurStatut + '">' + cmd.statut + '</span></p>';
+    
+    // Boutons actions
+    html += '<div style="margin-top:15px;">';
+    html += '<button class="btn-primary" onclick="changerStatutCommande(' + cmd.id + ')" style="margin-right:10px;"> Changer statut</button>';
+    html += '<button class="btn-danger" onclick="supprimerCommandeAdmin(' + cmd.id + ')"> Supprimer</button>';
+    html += '</div>';
+    
+    html += '</div>';
+  }
+  
+  adminCommandesContent.innerHTML = html;
+}
+
+function changerStatutCommande(id) {
+  const nouveauStatut = prompt('Nouveau statut :\n1. En cours\n2. Livrée\n3. Annulée\n\nChoisissez (1, 2 ou 3) :');
+  
+  let statut = 'En cours';
+  if (nouveauStatut === '2') statut = 'Livrée';
+  if (nouveauStatut === '3') statut = 'Annulée';
+  
+  const result = modifierCommande(id, { statut: statut });
+  
+  if (result) {
+    afficherNotif('✅ Statut modifié', 'Le statut de la commande a été changé à : ' + statut);
+    afficherCommandesAdmin();
+    
+    // Mettre à jour stats
+    const stats = getToutesCommandes();
+    document.getElementById("totalCommandes").textContent = stats.length;
+  } else {
+    afficherNotif('❌ Erreur', 'Impossible de modifier le statut');
+  }
+}
+
+function supprimerCommandeAdmin(id) {
+  afficherConfirm(
+    'Supprimer la commande',
+    'Voulez-vous vraiment supprimer cette commande ?',
+    function() {
+      const result = supprimerCommande(id);
+      
+      if (result) {
+        afficherNotif('✅ Supprimée', 'La commande a été supprimée');
+        afficherCommandesAdmin();
+        
+        // Mettre à jour stats
+        const stats = getToutesCommandes();
+        document.getElementById("totalCommandes").textContent = stats.length;
+      } else {
+        afficherNotif('❌ Erreur', 'Impossible de supprimer la commande');
+      }
+    }
+  );
+}
+
+function modifierQuantitePanier(id, quantite) {
+  modifierQuantite(id, quantite);
+  afficherPanier();
+}
+
+function supprimerPanier(id) {
+  afficherConfirm(
+    'Retirer l\'article',
+    'Voulez-vous retirer cet article du panier ?',
+    function() {
+      supprimerDuPanier(id);
+      afficherPanier();
+      afficherNotif('✅ Article retiré', 'L\'article a été retiré de votre panier');
+    }
+  );
+}
+
+function passerCommande() {
+  console.log('passerCommande appelée');
+  
+  const panier = getPanier();
+  console.log('Panier:', panier);
+  
+  if (!panier || panier.length === 0) {
+    afficherNotif('❌ Panier vide', 'Votre panier est vide ! Ajoutez des produits avant de commander.');
+    return;
+  }
+  
+  const total = calculerTotal();
+  const nbArticles = compterArticles();
+  
+  console.log('Total:', total, 'Articles:', nbArticles);
+  
+  afficherConfirm(
+    'Confirmer la commande',
+    nbArticles + ' article(s) - Total : ' + total.toFixed(2) + ' DH',
+    function() {
+      console.log('Création de la commande pour:', user.email);
+      const commande = creerCommande(user.email, panier);
+      console.log('Commande retournée:', commande);
+      
+      if (commande) {
+        console.log('Suppression du panier');
+        localStorage.removeItem('panier');
+        
+        afficherNotif('🎉 Commande confirmée', 'Commande ' + commande.numero + ' passée avec succès !');
+        
+        console.log('Rafraîchissement affichage');
+        afficherPanier();
+        afficherCommandesClient();
+      } else {
+        afficherNotif('❌ Erreur', 'Une erreur est survenue lors de la création de la commande.');
+      }
+    }
+  );
+}
+
+function handleLogout() { 
+  logout(); 
+}
+</script>
+
+</body>
+</html>

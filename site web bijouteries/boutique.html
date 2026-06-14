@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique - Luxury Jewelry</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+}
+
+header {
+  background: white;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header h1 {
+  color: #c9a24d;
+  font-weight: 600;
+  margin: 0;
+  cursor: pointer;
+}
+
+header h1 a {
+  color: #c9a24d;
+  text-decoration: none;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lang-selector {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+header .user-info {
+  background: #c9a24d;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 15px 50px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.03);
+}
+
+nav a {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #c9a24d;
+}
+
+.shop-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 50px;
+}
+
+.page-title {
+  text-align: center;
+  color: #c9a24d;
+  font-size: 36px;
+  margin-bottom: 50px;
+}
+
+.category {
+  margin-bottom: 60px;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.category-header h2 {
+  color: #c9a24d;
+  font-size: 28px;
+}
+
+.view-all-link {
+  color: #c9a24d;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.view-all-link:hover {
+  color: #b08d3a;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.card p {
+  color: #c9a24d;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+@media (max-width: 1200px) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .shop-container {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+  }
+  
+  header h1 {
+    font-size: 20px;
+  }
+  
+  .header-right {
+    gap: 10px;
+  }
+  
+  nav {
+    padding: 15px 20px;
+    gap: 15px;
+  }
+  
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .shop-container {
+    padding: 20px;
+  }
+  
+  .page-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+  
+  .category-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .category-header h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header> 
+  <h1><a href="page.html">Luxury Jewelry</a></h1>
+  <div class="header-right">
+    <select class="lang-selector" onchange="setLanguage(this.value)">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+    <div class="user-info" id="userInfo" onclick="window.location.href='monespace.html'">Mon espace</div>
+  </div>
+</header>
+
+<nav> 
+  <a href="page.html" data-i18n="accueil">Accueil</a> 
+  <a href="boutique.html" data-i18n="bijoux">Categories</a> 
+  <a href="monespace.html" data-i18n="monEspace">Mon espace</a> 
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="shop-container">
+  <h1 class="page-title" data-i18n="bijoux">Bijoux</h1>
+
+  <!-- Catégories de base -->
+  <div class="category">
+    <div class="category-header">
+      <h2 data-i18n="bagues"> Bagues</h2>
+      <a href="bague.html" class="view-all-link">Voir tout →</a>
+    </div>
+    <div class="products">
+      <div class="card" onclick="window.location.href='bague.html'">
+        <img src="image/bague1.jpg" alt="Bague Diamant">
+        <h3 data-i18n="bague_diamant">Bague Diamant</h3>
+        <p>1200 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bague.html'">
+        <img src="image/bague2.jpg" alt="Bague Or">
+        <h3 data-i18n="bague_or">Bague Or</h3>
+        <p>900 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bague.html'">
+        <img src="image/bague3.jpg" alt="Bague Argent">
+        <h3 data-i18n="bague_argent">Bague Argent</h3>
+        <p>600 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bague.html'">
+        <img src="image/bague4.jpg" alt="Bague Luxe">
+        <h3 data-i18n="bague_luxe">Bague Luxe</h3>
+        <p>1500 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bague.html'">
+        <img src="image/bague5.jpg" alt="Bague Fine">
+        <h3 data-i18n="bague_fine">Bague Fine</h3>
+        <p>700 DH</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h2 data-i18n="colliers"> Colliers</h2>
+      <a href="collier.html" class="view-all-link">Voir tout →</a>
+    </div>
+    <div class="products">
+      <div class="card" onclick="window.location.href='collier.html'">
+        <img src="image/collier1.jpg" alt="Collier Or">
+        <h3 data-i18n="collier_or">Collier Or</h3>
+        <p>1100 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='collier.html'">
+        <img src="image/collier2.jpg" alt="Collier Diamant">
+        <h3 data-i18n="collier_diamant">Collier Diamant</h3>
+        <p>1600 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='collier.html'">
+        <img src="image/collier3.jpg" alt="Collier Argent">
+        <h3 data-i18n="collier_argent">Collier Argent</h3>
+        <p>750 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='collier.html'">
+        <img src="image/collier4.jpg" alt="Collier Luxe">
+        <h3 data-i18n="collier_luxe">Collier Luxe</h3>
+        <p>1800 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='collier.html'">
+        <img src="image/collier5.jpg" alt="Collier Fin">
+        <h3 data-i18n="collier_fin">Collier Fin</h3>
+        <p>650 DH</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h2 data-i18n="bracelets"> Bracelets</h2>
+      <a href="bracelet.html" class="view-all-link">Voir tout →</a>
+    </div>
+    <div class="products">
+      <div class="card" onclick="window.location.href='bracelet.html'">
+        <img src="image/bracelet1.jpg" alt="Bracelet Or">
+        <h3 data-i18n="bracelet_or">Bracelet Or</h3>
+        <p>800 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bracelet.html'">
+        <img src="image/bracelet2.jpg" alt="Bracelet Diamant">
+        <h3 data-i18n="bracelet_diamant">Bracelet Diamant</h3>
+        <p>1400 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bracelet.html'">
+        <img src="image/bracelet3.jpg" alt="Bracelet Argent">
+        <h3 data-i18n="bracelet_argent">Bracelet Argent</h3>
+        <p>500 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bracelet.html'">
+        <img src="image/bracelet4.jpg" alt="Bracelet Luxe">
+        <h3 data-i18n="bracelet_luxe">Bracelet Luxe</h3>
+        <p>1200 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='bracelet.html'">
+        <img src="image/bracelet5.jpg" alt="Bracelet Fin">
+        <h3 data-i18n="bracelet_fin">Bracelet Fin</h3>
+        <p>450 DH</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="category">
+    <div class="category-header">
+      <h2 data-i18n="montres"> Montres</h2>
+      <a href="montre.html" class="view-all-link">Voir tout →</a>
+    </div>
+    <div class="products">
+      <div class="card" onclick="window.location.href='montre.html'">
+        <img src="image/montre1.jpg" alt="Montre Or">
+        <h3 data-i18n="montre_or">Montre Or</h3>
+        <p>2500 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='montre.html'">
+        <img src="image/montre2.jpg" alt="Montre Luxe">
+        <h3 data-i18n="montre_luxe">Montre Luxe</h3>
+        <p>3200 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='montre.html'">
+        <img src="image/montre3.jpg" alt="Montre Argent">
+        <h3 data-i18n="montre_argent">Montre Argent</h3>
+        <p>1800 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='montre.html'">
+        <img src="image/montre4.jpg" alt="Montre Diamant">
+        <h3 data-i18n="montre_diamant">Montre Diamant</h3>
+        <p>4000 DH</p>
+      </div>
+      <div class="card" onclick="window.location.href='montre.html'">
+        <img src="image/montre5.jpg" alt="Montre Classique">
+        <h3 data-i18n="montre_classique">Montre Classique</h3>
+        <p>1500 DH</p>
+      </div>
+    </div>
+  </div>
+  <div id="nouvellesCategories"></div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="authentification.js"></script>
+
+<script>
+const user = requireAuth();
+
+// Afficher le nom de l'utilisateur dans le header
+const userInfo = document.getElementById("userInfo");
+if (user) {
+  userInfo.textContent = user.role === "admin" ? "Admin" : user.email.split('@')[0];
+}
+
+// Charger et afficher les NOUVELLES catégories (pas les 4 de base)
+var categories = JSON.parse(localStorage.getItem("categories")) || [];
+var categoriesDeBase = ["Bagues", "Colliers", "Bracelets", "Montres"];
+var nouvellesCategoriesContainer = document.getElementById("nouvellesCategories");
+
+// Filtrer seulement les nouvelles catégories (actives et pas dans la base)
+for (var i = 0; i < categories.length; i++) {
+  var cat = categories[i];
+  
+  // Vérifier si c'est une nouvelle catégorie (pas dans les 4 de base)
+  var estNouvelle = true;
+  for (var j = 0; j < categoriesDeBase.length; j++) {
+    if (cat.nom === categoriesDeBase[j]) {
+      estNouvelle = false;
+      break;
+    }
+  }
+  
+  // Si c'est une nouvelle catégorie ET qu'elle est active
+  if (estNouvelle && cat.actif) {
+    // Créer la section de la catégorie
+    var categoryDiv = document.createElement("div");
+    categoryDiv.className = "category";
+    
+    // Header de la catégorie
+    var headerDiv = document.createElement("div");
+    headerDiv.className = "category-header";
+    
+    var h2 = document.createElement("h2");
+    h2.textContent = cat.icone + " " + cat.nom;
+    
+    var link = document.createElement("a");
+    link.href = cat.lienPage;
+    link.className = "view-all-link";
+    link.textContent = "Voir tout →";
+    
+    headerDiv.appendChild(h2);
+    headerDiv.appendChild(link);
+    categoryDiv.appendChild(headerDiv);
+    
+    // Container des produits
+    var produitsDiv = document.createElement("div");
+    produitsDiv.className = "products";
+    
+    // Récupérer les produits de cette catégorie
+    var cleCategorie = cat.lienPage.replace('.html', '') + 's';
+    var produits = JSON.parse(localStorage.getItem(cleCategorie)) || [];
+    
+    if (produits.length === 0) {
+      // Aucun produit - afficher message
+      var emptyDiv = document.createElement("div");
+      emptyDiv.style.cssText = "text-align:center;padding:40px;color:#999;background:white;border-radius:15px;grid-column:1/-1;";
+      emptyDiv.innerHTML = "<p>Aucun produit dans cette catégorie pour le moment</p>";
+      produitsDiv.appendChild(emptyDiv);
+    } else {
+      // Afficher maximum 5 produits
+      var maxProduits = produits.length > 5 ? 5 : produits.length;
+      
+      for (var k = 0; k < maxProduits; k++) {
+        var produit = produits[k];
+        var card = document.createElement("div");
+        card.className = "card";
+        
+        // Créer la fonction de clic avec closure
+        (function(lien) {
+          card.onclick = function() {
+            window.location.href = lien;
+          };
+        })(cat.lienPage);
+        
+        var img = document.createElement("img");
+        img.src = produit.image;
+        img.alt = produit.name;
+        
+        var h3 = document.createElement("h3");
+        h3.textContent = produit.name;
+        
+        var p = document.createElement("p");
+        p.textContent = produit.price + " DH";
+        
+        card.appendChild(img);
+        card.appendChild(h3);
+        card.appendChild(p);
+        
+        produitsDiv.appendChild(card);
+      }
+    }
+    
+    categoryDiv.appendChild(produitsDiv);
+    nouvellesCategoriesContainer.appendChild(categoryDiv);
+  }
+}
+</script>
+
+</body>
+</html>

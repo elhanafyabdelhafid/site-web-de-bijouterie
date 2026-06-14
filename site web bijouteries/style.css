@@ -1,0 +1,447 @@
+/* ============================================
+   STYLES MODERNES - LUXURY JEWELRY
+   Style minimaliste et élégant pour bijouterie
+============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ============================================
+   HEADER MODERNE
+============================================ */
+header {
+  background: white;
+  padding: 25px 60px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+header h1 {
+  color: #c9a24d;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+header h1 a {
+  color: #c9a24d;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+header h1 a:hover {
+  color: #b08d3a;
+  text-shadow: 0 0 15px rgba(201, 162, 77, 0.3);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.lang-selector {
+  padding: 10px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.lang-selector:hover {
+  border-color: #c9a24d;
+  box-shadow: 0 4px 12px rgba(201, 162, 77, 0.2);
+}
+
+.user-info, header a {
+  background: linear-gradient(135deg, #c9a24d 0%, #b08d3a 100%);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(201, 162, 77, 0.3);
+}
+
+.user-info:hover, header a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 162, 77, 0.4);
+}
+
+/* ============================================
+   NAVIGATION
+============================================ */
+nav {
+  background: white;
+  padding: 18px 60px;
+  display: flex;
+  gap: 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+nav a {
+  color: #666;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a24d, #b08d3a);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: #c9a24d;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   CARTES PRODUITS MODERNES
+============================================ */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  border: 1px solid #f5f5f5;
+  overflow: hidden;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #c9a24d, #b08d3a);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(201, 162, 77, 0.2);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 15px 0;
+  letter-spacing: 0.5px;
+}
+
+.card p {
+  color: #c9a24d;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+/* ============================================
+   BOUTONS MODERNES
+============================================ */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.add, .btn-primary {
+  background: linear-gradient(135deg, #c9a24d 0%, #b08d3a 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(201, 162, 77, 0.3);
+}
+
+.add:hover, .btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(201, 162, 77, 0.4);
+}
+
+.edit, .btn-secondary {
+  background: linear-gradient(135deg, #666 0%, #444 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.delete, .btn-danger {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* ============================================
+   CATEGORIES MODERNES
+============================================ */
+.categories {
+  background: white;
+  margin: 50px auto;
+  padding: 50px;
+  border-radius: 25px;
+  display: flex;
+  justify-content: space-around;
+  max-width: 1400px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.cat {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  font-size: 40px;
+  text-decoration: none;
+  border: 3px solid transparent;
+}
+
+.cat:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(201, 162, 77, 0.3);
+  border-color: #c9a24d;
+  background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+}
+
+.cat span {
+  color: #c9a24d;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   SERVICES
+============================================ */
+.services {
+  display: flex;
+  justify-content: space-around;
+  padding: 50px;
+  max-width: 1400px;
+  margin: 50px auto;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.services div {
+  text-align: center;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.services div:hover {
+  transform: translateY(-5px);
+}
+
+.services h4 {
+  color: #c9a24d;
+  font-size: 18px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* ============================================
+   HERO SECTION MODERNE
+============================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  padding: 50px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.slide {
+  position: relative;
+  background: linear-gradient(135deg, #fff 0%, #f8f8f8 100%);
+  border-radius: 25px;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 500px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+  border: 1px solid #f0f0f0;
+}
+
+.slide h2 {
+  color: #c9a24d;
+  font-size: 42px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.slide p {
+  color: #666;
+  font-size: 18px;
+  margin: 20px 0 30px;
+  line-height: 1.8;
+}
+
+.slide a {
+  display: inline-block;
+  background: linear-gradient(135deg, #c9a24d 0%, #b08d3a 100%);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(201, 162, 77, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.slide a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(201, 162, 77, 0.4);
+}
+
+/* ============================================
+   SIDE CARDS
+============================================ */
+.side div {
+  background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+  padding: 35px;
+  border-radius: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #f5f5f5;
+}
+
+.side div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(201, 162, 77, 0.2);
+}
+
+.side h3 {
+  color: #c9a24d;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.side p {
+  color: #666;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+  header, nav {
+    padding: 20px 40px;
+  }
+  
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  header, nav {
+    padding: 15px 20px;
+  }
+  
+  header h1 {
+    font-size: 22px;
+  }
+  
+  nav {
+    gap: 20px;
+  }
+  
+  .hero {
+    padding: 25px;
+  }
+  
+  .slide h2 {
+    font-size: 28px;
+  }
+  
+  .categories, .services {
+    padding: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .cat {
+    width: 110px;
+    height: 110px;
+    font-size: 32px;
+  }
+}

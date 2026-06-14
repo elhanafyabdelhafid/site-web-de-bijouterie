@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Jewelry - Accueil</title>
+
+<style>
+body {
+  background: #f9f9f9;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+  background: white;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header h1 {
+  color: #c9a24d;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lang-selector {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+header a {
+  background: #c9a24d;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+header a:hover {
+  background: #b08d3a;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 15px 50px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.03);
+}
+
+nav a {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #c9a24d;
+}
+
+/* HERO SECTION */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 40px 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.slide {
+  background: linear-gradient(135deg, #fff, #f1ece3);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slide img {
+  width: 260px;
+  border-radius: 15px;
+}
+
+.slide h2 {
+  color: #c9a24d;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.slide p {
+  margin: 15px 0;
+  color: #555;
+  font-size: 16px;
+}
+
+.slide a {
+  display: inline-block;
+  background: #c9a24d;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.slide a:hover {
+  background: #b08d3a;
+}
+
+/* CAROUSEL */
+.carousel {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+
+.carousel img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  top: 0;
+  left: 0;
+}
+
+.carousel img.active {
+  opacity: 1;
+}
+
+/* SIDE CARDS */
+.side div {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.side h3 {
+  color: #c9a24d;
+  margin-bottom: 10px;
+}
+
+.side p {
+  color: #666;
+}
+
+/* CATEGORIES */
+.categories {
+  background: white;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-around;
+  max-width: 1400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.cat:hover {
+  transform: translateY(-5px);
+}
+
+.cat img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+.cat:hover img {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.cat span {
+  color: white;
+  background: #c9a24d;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* SERVICES */
+.services {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.services div {
+  text-align: center;
+}
+
+.services h4 {
+  color: #c9a24d;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* PRODUCTS GRID */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 40px 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  max-width: 180px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #c9a24d;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 40px 0 20px;
+  color: #c9a24d;
+}
+
+.products a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card {
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 30px;
+  }
+  
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 30px;
+  }
+  
+  .categories {
+    padding: 30px;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+  }
+  
+  header h1 {
+    font-size: 20px;
+  }
+  
+  .header-right {
+    gap: 10px;
+  }
+  
+  header a {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+  
+  nav {
+    padding: 15px 20px;
+    gap: 15px;
+  }
+  
+  .hero, .products, .services {
+    padding: 20px;
+  }
+  
+  .slide {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  
+  .slide h2 {
+    font-size: 24px;
+  }
+  
+  .products {
+    grid-template-columns: 1fr;
+  }
+  
+  .categories {
+    padding: 20px;
+    gap: 25px;
+  }
+  
+  .cat img {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .cat span {
+    font-size: 13px;
+    padding: 6px 15px;
+  }
+  
+  .services {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header> 
+  <h1>Luxury Jewelry</h1>
+  <div class="header-right">
+    <select class="lang-selector" onchange="setLanguage(this.value)">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+    <a id="loginBtn" href="connexion.html" data-i18n="connexion">Connexion</a>
+  </div>
+</header>
+
+<nav> 
+  <a href="page.html" data-i18n="accueil">Accueil</a> 
+  <a href="boutique.html" data-i18n="Categories">Categories</a> 
+  <a href="monespace.html" data-i18n="monEspace">Mon espace</a> 
+  <a href="contact.html">Contact</a>
+</nav>
+
+<section class="hero">
+  <div class="slide">
+    <div>
+      <h2 data-i18n="collection">Collection Or & Diamant</h2>
+      <p data-i18n="slogan">Des bijoux raffinés pour sublimer votre style</p>
+      <a href="boutique.html" data-i18n="decouvrir">Découvrir</a>
+    </div>
+    <div class="carousel">
+      <img src="image/bijou1.jpg" class="active">
+      <img src="image/bijou2.jpg">
+      <img src="image/bijou3.jpg">
+      <img src="image/bijou4.jpg">
+      <img src="image/bijou5.jpg">
+    </div>
+  </div>
+
+  <div class="side">
+    <div>
+      <h3 data-i18n="montres_elegantes">Montres Élégantes</h3>
+      <p data-i18n="nouvelle_collection">Nouvelle collection</p>
+    </div>
+    <div>
+      <h3 data-i18n="bracelets_premium">Bracelets Premium</h3>
+      <p data-i18n="rose_gold">Rose Gold</p>
+    </div>
+  </div>
+</section>
+
+<section class="categories">
+  <a href="bague.html" class="cat">
+    <img src="image/bague1.jpg" alt="Bagues">
+    <span data-i18n="bagues">Bagues</span>
+  </a>
+  <a href="collier.html" class="cat">
+    <img src="image/collieracc.jpg" alt="Colliers">
+    <span data-i18n="colliers">Colliers</span>
+  </a>
+  <a href="bracelet.html" class="cat">
+    <img src="image/braceletacc.jpg" alt="Bracelets">
+    <span data-i18n="bracelets">Bracelets</span>
+  </a>
+  <a href="montre.html" class="cat">
+    <img src="image/montreacc.jpg" alt="Montres">
+    <span data-i18n="montres">Montres</span>
+  </a>
+</section>
+
+<section class="services">
+  <div>
+    <h4>🚚</h4>
+    <h4 data-i18n="livraison_gratuite">Livraison gratuite</h4>
+  </div>
+  <div>
+    <h4>🔒</h4>
+    <h4 data-i18n="paiement_securise">Paiement sécurisé</h4>
+  </div>
+  <div>
+    <h4>✅</h4>
+    <h4 data-i18n="garantie_1_an">Garantie 1 an</h4>
+  </div>
+  <div>
+    <h4>💬</h4>
+    <h4 data-i18n="support_24_7">Support 24/7</h4>
+  </div>
+</section>
+
+<h2 class="section-title"> Best-Sellers</h2>
+<section class="products">
+  <a href="bague.html" class="card">
+    <img src="image/baguediamant.jpg" alt="Bague Diamant">
+    <h3 data-i18n="bague_diamant">Bague Diamant</h3>
+  </a>
+  <a href="montre.html" class="card">
+    <img src="image/montreluxe.jpg" alt="Montre Luxe">
+    <h3 data-i18n="montre_luxe">Montre Luxe</h3>
+  </a>
+  <a href="collier.html" class="card">
+    <img src="image/collieror.jpg" alt="Collier Or">
+    <h3 data-i18n="collier_or">Collier Or</h3>
+  </a>
+</section>
+
+<script src="i18n.js"></script>
+<script src="authentification.js"></script>
+
+<script>
+const loginBtn = document.getElementById("loginBtn");
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (user) {
+  loginBtn.textContent = user.role === "admin" ? "Admin" : "Client";
+  loginBtn.href = "monespace.html";
+} else {
+  loginBtn.href = "connexion.html";
+}
+
+// Carousel
+const slides = document.querySelectorAll(".carousel img");
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 3500);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Colliers - Luxury Jewelry</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+header {
+  background: white;
+  padding: 20px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header a {
+  color: #c9a24d;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #c9a24d;
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.1);
+}
+
+.sort-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sort-box label {
+  color: #555;
+  font-weight: 600;
+}
+
+.sort-box select {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.sort-box select:focus {
+  outline: none;
+  border-color: #c9a24d;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 0 auto 15px;
+  display: block;
+  background: #fafafa;
+  padding: 10px;
+}
+
+.card h3 {
+  color: #333;
+  margin: 10px 0;
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: #c9a24d;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.add { 
+  background: #c9a24d; 
+  color: white; 
+}
+
+.add:hover {
+  background: #b8923d;
+}
+
+.edit { 
+  background: #555; 
+  color: white; 
+}
+
+.edit:hover {
+  background: #333;
+}
+
+.delete { 
+  background: #e74c3c; 
+  color: white; 
+}
+
+.delete:hover {
+  background: #c0392b;
+}
+
+#addBtn {
+  display: none;
+  margin-bottom: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 18px;
+  grid-column: 1 / -1;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  .card img {
+    max-width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box {
+    width: 100%;
+  }
+  
+  .sort-box {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  .card img {
+    max-width: 200px;
+    height: 200px;
+  }
+  
+  .card h3 {
+    font-size: 1rem;
+  }
+  
+  .card p {
+    font-size: 1rem;
+  }
+  
+  button {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+  
+  header {
+    padding: 15px 20px;
+  }
+  
+  .container {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+  
+  .card img {
+    max-width: 100%;
+    height: 250px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="page.html">Luxury Jewelry</a>
+</header>
+
+<div class="container">
+  <h1>Colliers</h1>
+  <button id="addBtn" class="add"> Ajouter un collier</button>
+  
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Rechercher un collier...">
+    </div>
+    
+    <div class="sort-box">
+      <label for="sortSelect">Trier par prix:</label>
+      <select id="sortSelect">
+        <option value="default">Par défaut</option>
+        <option value="asc">Prix croissant</option>
+        <option value="desc">Prix décroissant</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="products" id="products"></div>
+</div>
+
+<script src="authentification.js"></script>
+<script src="panier.js"></script>
+
+<script>
+const user = requireAuth();
+const isAdmin = user.role === "admin";
+
+const defaultColliers = [
+  {id:1, name:"Collier Or", price:1100, image:"image/collier1.jpg"},
+  {id:2, name:"Collier Diamant", price:1600, image:"image/collier2.jpg"},
+  {id:3, name:"Collier Argent", price:750, image:"image/collier3.jpg"},
+  {id:4, name:"Collier Luxe", price:1800, image:"image/collier4.jpg"},
+  {id:5, name:"Collier Fin", price:650, image:"image/collier5.jpg"}
+];
+
+let colliers = JSON.parse(localStorage.getItem("colliers")) || defaultColliers;
+
+localStorage.setItem("colliers", JSON.stringify(colliers));
+
+const container = document.getElementById("products");
+const addBtn = document.getElementById("addBtn");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+
+if (isAdmin) addBtn.style.display = "inline-block";
+
+function save() {
+  localStorage.setItem("colliers", JSON.stringify(colliers));
+}
+
+function filtrerEtTrier() {
+  const recherche = searchInput.value.toLowerCase();
+  const triOption = sortSelect.value;
+  
+  let colliersFiltres = colliers.filter(c => 
+    c.name.toLowerCase().includes(recherche) || 
+    c.price.toString().includes(recherche)
+  );
+  
+  if (triOption === "asc") {
+    colliersFiltres.sort((a, b) => a.price - b.price);
+  } else if (triOption === "desc") {
+    colliersFiltres.sort((a, b) => b.price - a.price);
+  }
+  
+  return colliersFiltres;
+}
+
+function afficher() {
+  container.innerHTML = "";
+  
+  const colliersAffiches = filtrerEtTrier();
+  
+  if (colliersAffiches.length === 0) {
+    container.innerHTML = '<div class="no-results">Aucun collier trouvé</div>';
+    return;
+  }
+
+  colliersAffiches.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img src="${c.image}" alt="${c.name}" loading="lazy">
+      <h3>${c.name}</h3>
+      <p>${c.price} DH</p>
+
+      ${isAdmin ? `
+        <button class="edit" onclick="modifier(${c.id})"> Modifier</button>
+        <button class="delete" onclick="supprimer(${c.id})"> Supprimer</button>
+      ` : `
+        <button class="add" onclick="addToCart(${c.id})">Ajouter au panier</button>
+      `}
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+searchInput.oninput = afficher;
+sortSelect.onchange = afficher;
+
+addBtn.onclick = function () {
+  const name = prompt("Nom :");
+  const price = prompt("Prix :");
+  const image = prompt("Image (ex: collier6.jpg)");
+
+  if (name && price && image) {
+    colliers.push({id: Date.now(), name, price: parseFloat(price), image});
+    save();
+    afficher();
+  }
+};
+
+function modifier(id) {
+  const c = colliers.find(x => x.id === id);
+  const name = prompt("Nom :", c.name);
+  const price = prompt("Prix :", c.price);
+
+  if (name && price) {
+    c.name = name;
+    c.price = parseFloat(price);
+    save();
+    afficher();
+  }
+}
+
+function supprimer(id) {
+  if (confirm("Voulez-vous vraiment supprimer ce collier ?")) {
+    colliers = colliers.filter(c => c.id !== id);
+    save();
+    afficher();
+  }
+}
+
+function addToCart(id) {
+  const produit = colliers.find(c => c.id === id);
+  if (produit) {
+    ajouterAuPanier({
+      id: produit.id,
+      name: produit.name,
+      price: produit.price,
+      image: produit.image,
+      categorie: 'Colliers'
+    });
+  }
+}
+
+afficher();
+</script>
+
+</body>
+</html>

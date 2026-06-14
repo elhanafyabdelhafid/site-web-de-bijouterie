@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bagues - Luxury Jewelry</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+header {
+  background: white;
+  padding: 20px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header a {
+  color: #c9a24d;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #c9a24d;
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.1);
+}
+
+.sort-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sort-box label {
+  color: #555;
+  font-weight: 600;
+}
+
+.sort-box select {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.sort-box select:focus {
+  outline: none;
+  border-color: #c9a24d;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 0 auto 15px;
+  display: block;
+  background: #fafafa;
+  padding: 10px;
+}
+
+.card h3 {
+  color: #333;
+  margin: 10px 0;
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: #c9a24d;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.add { 
+  background: #c9a24d; 
+  color: white; 
+}
+
+.add:hover {
+  background: #b8923d;
+}
+
+.edit { 
+  background: #555; 
+  color: white; 
+}
+
+.edit:hover {
+  background: #333;
+}
+
+.delete { 
+  background: #e74c3c; 
+  color: white; 
+}
+
+.delete:hover {
+  background: #c0392b;
+}
+
+#addBtn {
+  display: none;
+  margin-bottom: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 18px;
+  grid-column: 1 / -1;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-form {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-form h2 {
+  color: #c9a24d;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.btn-submit {
+  background: #c9a24d;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-submit:hover {
+  background: #b08d3a;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  color: #333;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-cancel:hover {
+  background: #d0d0d0;
+}
+
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box {
+    width: 100%;
+  }
+  
+  .sort-box {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  .card img {
+    max-width: 200px;
+    height: 200px;
+  }
+  
+  header {
+    padding: 15px 20px;
+  }
+  
+  .container {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+  
+  .card img {
+    max-width: 100%;
+    height: 250px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="page.html">Luxury Jewelry</a>
+</header>
+
+<div class="container">
+  <h1>Bagues</h1>
+  <button id="addBtn" class="add"> Ajouter une bague</button>
+  
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Rechercher une bague...">
+    </div>
+    
+    <div class="sort-box">
+      <label for="sortSelect">Trier par prix:</label>
+      <select id="sortSelect">
+        <option value="default">Par défaut</option>
+        <option value="asc">Prix croissant</option>
+        <option value="desc">Prix décroissant</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="products" id="products"></div>
+</div>
+
+<!-- Modal Formulaire -->
+<div class="modal-overlay" id="modalForm">
+  <div class="modal-form">
+    <h2 id="formTitle">Ajouter une bague</h2>
+    <form id="productForm">
+      <div class="form-group">
+        <label for="name">Nom *</label>
+        <input type="text" id="name" required placeholder="Ex: Bague Diamant">
+      </div>
+      
+      <div class="form-group">
+        <label for="price">Prix (DH) *</label>
+        <input type="number" id="price" required placeholder="Ex: 1200" min="0">
+      </div>
+      
+      <div class="form-group">
+        <label for="image">Chemin de l'image *</label>
+        <input type="text" id="image" required placeholder="image/bague1.jpg">
+      </div>
+      
+      <div class="form-buttons">
+        <button type="button" class="btn-cancel" onclick="fermerModal()">Annuler</button>
+        <button type="submit" class="btn-submit">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="authentification.js"></script>
+<script src="panier.js"></script>
+
+<script>
+var user = requireAuth();
+var isAdmin = user.role === "admin";
+
+var defaultBagues = [
+  {id:1, name:"Bague Diamant", price:1200, image:"image/bague1.jpg"},
+  {id:2, name:"Bague Or", price:900, image:"image/bague2.jpg"},
+  {id:3, name:"Bague Argent", price:600, image:"image/bague3.jpg"},
+  {id:4, name:"Bague Luxe", price:1500, image:"image/bague4.jpg"},
+  {id:5, name:"Bague Fine", price:700, image:"image/bague5.jpg"}
+];
+
+var bagues = JSON.parse(localStorage.getItem("bagues")) || defaultBagues;
+
+localStorage.setItem("bagues", JSON.stringify(bagues));
+
+var container = document.getElementById("products");
+var addBtn = document.getElementById("addBtn");
+var modalForm = document.getElementById("modalForm");
+var productForm = document.getElementById("productForm");
+var formTitle = document.getElementById("formTitle");
+var searchInput = document.getElementById("searchInput");
+var sortSelect = document.getElementById("sortSelect");
+var bagueEnCours = null;
+
+if (isAdmin) addBtn.style.display = "inline-block";
+
+function save() {
+  localStorage.setItem("bagues", JSON.stringify(bagues));
+}
+
+function filtrerEtTrier() {
+  var recherche = searchInput.value.toLowerCase();
+  var triOption = sortSelect.value;
+  
+  var baguesFiltrees = [];
+  for (var i = 0; i < bagues.length; i++) {
+    var b = bagues[i];
+    if (b.name.toLowerCase().indexOf(recherche) !== -1 || 
+        b.price.toString().indexOf(recherche) !== -1) {
+      baguesFiltrees.push(b);
+    }
+  }
+  
+  if (triOption === "asc") {
+    baguesFiltrees.sort(function(a, b) {
+      return a.price - b.price;
+    });
+  } else if (triOption === "desc") {
+    baguesFiltrees.sort(function(a, b) {
+      return b.price - a.price;
+    });
+  }
+  
+  return baguesFiltrees;
+}
+
+function afficher() {
+  container.innerHTML = "";
+  
+  var baguesAffichees = filtrerEtTrier();
+  
+  if (baguesAffichees.length === 0) {
+    container.innerHTML = '<div class="no-results">Aucune bague trouvée</div>';
+    return;
+  }
+
+  for (var i = 0; i < baguesAffichees.length; i++) {
+    var b = baguesAffichees[i];
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var buttons = '';
+    if (isAdmin) {
+      buttons = '<button class="edit" onclick="ouvrirModalModif(' + b.id + ')"> Modifier</button>' +
+                '<button class="delete" onclick="supprimer(' + b.id + ')"> Supprimer</button>';
+    } else {
+      buttons = '<button class="add" onclick="addToCart(' + b.id + ')"> Ajouter au panier</button>';
+    }
+
+    card.innerHTML = '<img src="' + b.image + '" alt="' + b.name + '" loading="lazy">' +
+                     '<h3>' + b.name + '</h3>' +
+                     '<p>' + b.price + ' DH</p>' +
+                     buttons;
+
+    container.appendChild(card);
+  }
+}
+
+searchInput.oninput = afficher;
+sortSelect.onchange = afficher;
+
+function ouvrirModal() {
+  bagueEnCours = null;
+  formTitle.textContent = "Ajouter une bague";
+  productForm.reset();
+  modalForm.classList.add("active");
+}
+
+function ouvrirModalModif(id) {
+  for (var i = 0; i < bagues.length; i++) {
+    if (bagues[i].id === id) {
+      bagueEnCours = bagues[i];
+      break;
+    }
+  }
+  
+  if (!bagueEnCours) return;
+  
+  formTitle.textContent = "Modifier la bague";
+  document.getElementById("name").value = bagueEnCours.name;
+  document.getElementById("price").value = bagueEnCours.price;
+  document.getElementById("image").value = bagueEnCours.image;
+  
+  modalForm.classList.add("active");
+}
+
+function fermerModal() {
+  modalForm.classList.remove("active");
+  productForm.reset();
+  bagueEnCours = null;
+}
+
+addBtn.onclick = ouvrirModal;
+
+productForm.onsubmit = function(e) {
+  e.preventDefault();
+  
+  var name = document.getElementById("name").value;
+  var price = parseFloat(document.getElementById("price").value);
+  var image = document.getElementById("image").value;
+  
+  if (bagueEnCours) {
+    bagueEnCours.name = name;
+    bagueEnCours.price = price;
+    bagueEnCours.image = image;
+    
+    alert("✅ Bague modifiée avec succès !");
+  } else {
+    bagues.push({
+      id: Date.now(),
+      name: name,
+      price: price,
+      image: image
+    });
+    
+    alert("✅ Bague ajoutée avec succès !");
+  }
+  
+  save();
+  afficher();
+  fermerModal();
+};
+
+function supprimer(id) {
+  if (!confirm("Voulez-vous vraiment supprimer cette bague ?")) {
+    return;
+  }
+  
+  var nouveauxBagues = [];
+  for (var i = 0; i < bagues.length; i++) {
+    if (bagues[i].id !== id) {
+      nouveauxBagues.push(bagues[i]);
+    }
+  }
+  
+  bagues = nouveauxBagues;
+  save();
+  afficher();
+  alert("✅ Bague supprimée avec succès !");
+}
+
+function addToCart(id) {
+  var produit = null;
+  for (var i = 0; i < bagues.length; i++) {
+    if (bagues[i].id === id) {
+      produit = bagues[i];
+      break;
+    }
+  }
+  
+  if (produit) {
+    ajouterAuPanier({
+      id: produit.id,
+      name: produit.name,
+      price: produit.price,
+      image: produit.image,
+      categorie: 'Bagues'
+    });
+  }
+}
+
+modalForm.onclick = function(e) {
+  if (e.target === modalForm) {
+    fermerModal();
+  }
+};
+
+afficher();
+</script>
+
+</body>
+</html>

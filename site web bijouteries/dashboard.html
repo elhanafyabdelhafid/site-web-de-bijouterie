@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin - Luxury Jewelry</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  margin: 0;
+}
+
+header {
+  background: white;
+  padding: 20px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header a {
+  color: #c9a24d;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 15px 50px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.03);
+}
+
+nav a {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #c9a24d;
+}
+
+.container {
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h3 {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.stat-card .value {
+  color: #c9a24d;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.chart-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.chart-card h2 {
+  color: #c9a24d;
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.grid button {
+  padding: 20px;
+  background: white;
+  color: #333;
+  border: 2px solid #c9a24d;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.grid button:hover {
+  background: #c9a24d;
+  color: white;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 1024px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .container {
+    padding: 20px;
+  }
+  
+  .chart-container {
+    height: 250px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="page.html">Luxury Jewelry</a>
+</header>
+<nav> 
+  <a href="page.html" data-i18n="accueil">Accueil</a> 
+  <a href="boutique.html" data-i18n="Catégories">Catégories</a> 
+  <a href="monespace.html" data-i18n="monEspace">Mon espace</a> 
+  <a href="contact.html">Contact</a>
+</nav>
+<div class="container">
+  <h1>Dashboard Admin</h1>
+
+  <!-- Statistiques -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>Montres</h3>
+      <div class="value" id="totalMontres">0</div>
+    </div>
+    <div class="stat-card">
+      <h3>Bagues</h3>
+      <div class="value" id="totalBagues">0</div>
+    </div>
+    <div class="stat-card">
+      <h3>Colliers</h3>
+      <div class="value" id="totalColliers">0</div>
+    </div>
+    <div class="stat-card">
+      <h3>Bracelets</h3>
+      <div class="value" id="totalBracelets">0</div>
+    </div>
+     <div class="stat-card">
+      <h3>Boucles d'oreille</h3>
+      <div class="value" id="totalBoucles">0</div>
+    </div>
+    <div class="stat-card">
+      <h3>Commandes</h3>
+      <div class="value" id="totalCommandes">0</div>
+    </div>
+  </div>
+
+  <!-- Graphiques -->
+  <div class="charts-grid">
+    <!-- Graph 1 : Meilleures ventes -->
+    <div class="chart-card">
+      <h2> Meilleures Ventes de Produits</h2>
+      <div class="chart-container">
+        <canvas id="chartVentes"></canvas>
+      </div>
+    </div>
+
+    <!-- Graph 2 : Commandes par client -->
+    <div class="chart-card">
+      <h2> Commandes par Client</h2>
+      <div class="chart-container">
+        <canvas id="chartClients"></canvas>
+      </div>
+    </div>
+
+    <!-- Graph 3 : Stock par catégorie -->
+    <div class="chart-card">
+      <h2> Stock par Catégorie</h2>
+      <div class="chart-container">
+        <canvas id="chartStock"></canvas>
+      </div>
+    </div>
+
+    <!-- Graph 4 : Évolution des ventes -->
+    <div class="chart-card">
+      <h2>Chiffre d'Affaires par Catégorie</h2>
+      <div class="chart-container">
+        <canvas id="chartCA"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons de gestion -->
+  <div class="grid">
+    <button onclick="location.href='montre.html'"> Gérer Montres</button>
+    <button onclick="location.href='bague.html'"> Gérer Bagues</button>
+    <button onclick="location.href='collier.html'"> Gérer Colliers</button>
+    <button onclick="location.href='bracelet.html'"> Gérer Bracelets</button>
+    <button onclick="location.href='boucle.html'"> Gérer Boucles d'oreille</button>
+    <button onclick="location.href='categories.html'"> Gérer Catégories</button>
+    <button onclick="location.href='boutique.html'"> Voir la Boutique</button>
+    <button onclick="location.href='monespace.html'"> Voir Commandes</button>
+    <button onclick="location.href='page.html'"> Retour Accueil</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="authentification.js"></script>
+<script src="commande.js"></script>
+
+<script>
+requireAdmin();
+
+// Charger les données
+var montres = JSON.parse(localStorage.getItem("montres")) || [];
+var bagues = JSON.parse(localStorage.getItem("bagues")) || [];
+var colliers = JSON.parse(localStorage.getItem("colliers")) || [];
+var bracelets = JSON.parse(localStorage.getItem("bracelets")) || [];
+var boucles = JSON.parse(localStorage.getItem("boucles")) || [];
+var commandes = getToutesCommandes();
+
+// Afficher les statistiques
+document.getElementById("totalMontres").textContent = montres.length;
+document.getElementById("totalBagues").textContent = bagues.length;
+document.getElementById("totalColliers").textContent = colliers.length;
+document.getElementById("totalBracelets").textContent = bracelets.length;
+document.getElementById("totalBoucles").textContent = boucles.length;
+document.getElementById("totalCommandes").textContent = commandes.length;
+
+// Couleurs du thème
+var couleurOr = '#c9a24d';
+var couleurs = ['#c9a24d', '#b08d3a', '#978034', '#7e6c2e', '#FFD700'];
+
+// ========== GRAPH 1 : Meilleures Ventes (Bar Chart) ==========
+var ventesProduits = {};
+
+// Compter les ventes de chaque produit dans les commandes
+for (var i = 0; i < commandes.length; i++) {
+  var cmd = commandes[i];
+  for (var j = 0; j < cmd.produits.length; j++) {
+    var produit = cmd.produits[j];
+    if (ventesProduits[produit.name]) {
+      ventesProduits[produit.name] += produit.quantite;
+    } else {
+      ventesProduits[produit.name] = produit.quantite;
+    }
+  }
+}
+
+// Convertir en tableau et trier
+var ventesArray = [];
+for (var nom in ventesProduits) {
+  ventesArray.push({ nom: nom, ventes: ventesProduits[nom] });
+}
+
+ventesArray.sort(function(a, b) {
+  return b.ventes - a.ventes;
+});
+
+// Prendre les 5 meilleurs
+var top5 = ventesArray.slice(0, 5);
+var labelsVentes = [];
+var dataVentes = [];
+
+for (var i = 0; i < top5.length; i++) {
+  labelsVentes.push(top5[i].nom);
+  dataVentes.push(top5[i].ventes);
+}
+
+// Si pas de données, mettre des exemples
+if (labelsVentes.length === 0) {
+  labelsVentes = ['Bague Diamant', 'Montre Luxe', 'Collier Or', 'Bracelet Argent'];
+  dataVentes = [8, 6, 5, 4];
+}
+
+new Chart(document.getElementById('chartVentes'), {
+  type: 'bar',
+  data: {
+    labels: labelsVentes,
+    datasets: [{
+      label: 'Nombre de ventes',
+      data: dataVentes,
+      backgroundColor: couleurOr,
+      borderRadius: 10
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { stepSize: 1 }
+      }
+    }
+  }
+});
+
+// ========== GRAPH 2 : Commandes par Client (Pie Chart) ==========
+var commandesParClient = {};
+
+for (var i = 0; i < commandes.length; i++) {
+  var email = commandes[i].email;
+  if (commandesParClient[email]) {
+    commandesParClient[email]++;
+  } else {
+    commandesParClient[email] = 1;
+  }
+}
+
+var labelsClients = [];
+var dataClients = [];
+
+for (var email in commandesParClient) {
+  labelsClients.push(email.split('@')[0]);
+  dataClients.push(commandesParClient[email]);
+}
+
+// Si pas de données
+if (labelsClients.length === 0) {
+  labelsClients = ['Client 1', 'Client 2', 'Client 3'];
+  dataClients = [5, 3, 2];
+}
+
+new Chart(document.getElementById('chartClients'), {
+  type: 'pie',
+  data: {
+    labels: labelsClients,
+    datasets: [{
+      data: dataClients,
+      backgroundColor: couleurs
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom' }
+    }
+  }
+});
+
+// ========== GRAPH 3 : Stock par Catégorie (Doughnut Chart) ==========
+var labelsStock = ['Montres', 'Bagues', 'Colliers', 'Bracelets', 'Boucles'];
+var dataStock = [montres.length, bagues.length, colliers.length, bracelets.length, boucles.length];
+
+new Chart(document.getElementById('chartStock'), {
+  type: 'doughnut',
+  data: {
+    labels: labelsStock,
+    datasets: [{
+      data: dataStock,
+      backgroundColor: ['#FFD700', '#c9a24d', '#b08d3a', '#978034', '#7e6c2e']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom' }
+    }
+  }
+});
+
+// ========== GRAPH 4 : CA par Catégorie (Bar Chart horizontal) ==========
+var caMontres = 0;
+var caBagues = 0;
+var caColliers = 0;
+var caBracelets = 0;
+var caBoucles = 0;
+
+for (var i = 0; i < commandes.length; i++) {
+  var cmd = commandes[i];
+  for (var j = 0; j < cmd.produits.length; j++) {
+    var produit = cmd.produits[j];
+    var montant = produit.price * produit.quantite;
+    
+    if (produit.categorie === 'Montres') caMontres += montant;
+    else if (produit.categorie === 'Bagues') caBagues += montant;
+    else if (produit.categorie === 'Colliers') caColliers += montant;
+    else if (produit.categorie === 'Bracelets') caBracelets += montant;
+    else if (produit.categorie === 'Boucles d\'oreille' || produit.categorie === 'Boucles') caBoucles += montant;
+  }
+}
+
+// Si pas de données
+if (caMontres === 0 && caBagues === 0 && caColliers === 0 && caBracelets === 0 && caBoucles === 0) {
+  caMontres = 12500;
+  caBagues = 9000;
+  caColliers = 7500;
+  caBracelets = 5000;
+  caBoucles = 3000;
+}
+
+new Chart(document.getElementById('chartCA'), {
+  type: 'bar',
+  data: {
+    labels: ['Montres', 'Bagues', 'Colliers', 'Bracelets', 'Boucles'],
+    datasets: [{
+      label: 'Chiffre d\'affaires (DH)',
+      data: [caMontres, caBagues, caColliers, caBracelets, caBoucles],
+      backgroundColor: ['#FFD700', '#c9a24d', '#b08d3a', '#978034', '#7e6c2e'],
+      borderRadius: 10
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      x: { beginAtZero: true }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

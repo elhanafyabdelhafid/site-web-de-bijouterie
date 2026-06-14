@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catégories - Luxury Jewelry</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+header {
+  background: white;
+  padding: 20px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+
+header a {
+  color: #c9a24d;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+  color: #333;
+  margin: 10px 0;
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: #666;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.card .icone {
+  font-size: 60px;
+  margin: 20px 0;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.add { 
+  background: #c9a24d; 
+  color: white; 
+}
+
+.add:hover {
+  background: #b8923d;
+}
+
+.edit { 
+  background: #555; 
+  color: white; 
+}
+
+.edit:hover {
+  background: #333;
+}
+
+.delete { 
+  background: #e74c3c; 
+  color: white; 
+}
+
+.delete:hover {
+  background: #c0392b;
+}
+
+#addBtn {
+  margin-bottom: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+}
+
+/* Modal Formulaire */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-form {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-form h2 {
+  color: #c9a24d;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.btn-submit {
+  background: #c9a24d;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-submit:hover {
+  background: #b08d3a;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  color: #333;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-cancel:hover {
+  background: #d0d0d0;
+}
+
+/* Notification personnalisée */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 20px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 300px;
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+  z-index: 2000;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification.success {
+  border-left: 4px solid #27ae60;
+}
+
+.notification.error {
+  border-left: 4px solid #e74c3c;
+}
+
+.notification.warning {
+  border-left: 4px solid #f39c12;
+}
+
+.notification .icon {
+  font-size: 24px;
+}
+
+.notification .message {
+  flex: 1;
+  color: #333;
+  font-size: 15px;
+}
+
+.notification .close {
+  cursor: pointer;
+  color: #999;
+  font-size: 20px;
+  transition: color 0.2s;
+}
+
+.notification .close:hover {
+  color: #333;
+}
+
+/* Modal de confirmation */
+.confirm-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 3000;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-modal.active {
+  display: flex;
+}
+
+.confirm-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.confirm-box .icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.confirm-box h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.confirm-box p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.confirm-buttons button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-confirm-yes {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-confirm-yes:hover {
+  background: #c0392b;
+}
+
+.btn-confirm-no {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn-confirm-no:hover {
+  background: #d0d0d0;
+}
+
+@media (max-width: 768px) {
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  header {
+    padding: 15px 20px;
+  }
+  
+  .container {
+    padding: 20px 15px;
+  }
+  
+  .modal-form {
+    padding: 25px;
+  }
+  
+  .notification {
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="page.html">Luxury Jewelry</a>
+</header>
+
+<div class="container">
+  <h1>⚙️ Gestion des Catégories</h1>
+  <button id="addBtn" class="add"> Ajouter une catégorie</button>
+  <div class="products" id="products"></div>
+</div>
+
+<!-- Modal Formulaire -->
+<div class="modal-overlay" id="modalForm">
+  <div class="modal-form">
+    <h2 id="formTitle">Ajouter une catégorie</h2>
+    <form id="categoryForm">
+      <div class="form-group">
+        <label for="nom">Nom de la catégorie *</label>
+        <input type="text" id="nom" required placeholder="Ex: Boucles d'oreille">
+      </div>
+      
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea id="description" required placeholder="Description de la catégorie"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="icone">Icône (emoji)</label>
+        <input type="text" id="icone" placeholder="💎" maxlength="2">
+      </div>
+      
+      <div class="form-group">
+        <label for="lienPage">Nom du fichier HTML</label>
+        <input type="text" id="lienPage" placeholder="Ex: boucles" required>
+        <small style="color: #999;">Le fichier sera : boucles.html</small>
+      </div>
+      
+      <div class="form-buttons">
+        <button type="button" class="btn-cancel" onclick="fermerModal()">Annuler</button>
+        <button type="submit" class="btn-submit">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de confirmation -->
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-box">
+    <div class="icon">⚠️</div>
+    <h3 id="confirmTitle">Confirmer la suppression</h3>
+    <p id="confirmMessage">Voulez-vous vraiment supprimer cette catégorie ?</p>
+    <div class="confirm-buttons">
+      <button class="btn-confirm-no" onclick="fermerConfirm()">Annuler</button>
+      <button class="btn-confirm-yes" id="confirmYes">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script src="authentification.js"></script>
+
+<script>
+var user = requireAuth();
+
+if (user.role !== "admin") {
+  afficherNotification("Accès réservé aux administrateurs", "error");
+  setTimeout(function() {
+    window.location.href = "page.html";
+  }, 2000);
+}
+
+var defaultCategories = [
+  {id:1, nom:"Bagues", icone:"💍", description:"Bagues élégantes", lienPage:"bague.html", actif:true},
+  {id:2, nom:"Colliers", icone:"📿", description:"Colliers raffinés", lienPage:"collier.html", actif:true},
+  {id:3, nom:"Bracelets", icone:"⚡", description:"Bracelets tendance", lienPage:"bracelet.html", actif:true},
+  {id:4, nom:"Montres", icone:"⌚", description:"Montres de luxe", lienPage:"montre.html", actif:true}
+];
+
+// Mettre à jour les catégories existantes si elles n'ont pas d'icônes
+var categoriesExistantes = JSON.parse(localStorage.getItem("categories"));
+if (categoriesExistantes) {
+  for (var i = 0; i < categoriesExistantes.length; i++) {
+    if (!categoriesExistantes[i].icone || categoriesExistantes[i].icone === "") {
+      for (var j = 0; j < defaultCategories.length; j++) {
+        if (categoriesExistantes[i].nom === defaultCategories[j].nom) {
+          categoriesExistantes[i].icone = defaultCategories[j].icone;
+          break;
+        }
+      }
+      if (!categoriesExistantes[i].icone) {
+        categoriesExistantes[i].icone = "💎";
+      }
+    }
+  }
+  localStorage.setItem("categories", JSON.stringify(categoriesExistantes));
+}
+
+var categories = JSON.parse(localStorage.getItem("categories")) || defaultCategories;
+
+if (!localStorage.getItem("categories")) {
+  localStorage.setItem("categories", JSON.stringify(categories));
+}
+
+var container = document.getElementById("products");
+var addBtn = document.getElementById("addBtn");
+var modalForm = document.getElementById("modalForm");
+var categoryForm = document.getElementById("categoryForm");
+var formTitle = document.getElementById("formTitle");
+var categorieEnCours = null;
+
+// Système de notification
+function afficherNotification(message, type) {
+  type = type || 'success';
+  
+  var notification = document.createElement('div');
+  notification.className = 'notification ' + type;
+  
+  var icone = '✅';
+  if (type === 'error') icone = '❌';
+  if (type === 'warning') icone = '⚠️';
+  
+  notification.innerHTML = '<div class="icon">' + icone + '</div>' +
+                          '<div class="message">' + message + '</div>' +
+                          '<div class="close" onclick="this.parentElement.remove()">×</div>';
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(function() {
+    notification.classList.add('show');
+  }, 100);
+  
+  setTimeout(function() {
+    notification.classList.remove('show');
+    setTimeout(function() {
+      notification.remove();
+    }, 300);
+  }, 3000);
+}
+
+// Système de confirmation
+var confirmCallback = null;
+
+function afficherConfirm(titre, message, callback) {
+  var confirmModal = document.getElementById('confirmModal');
+  document.getElementById('confirmTitle').textContent = titre;
+  document.getElementById('confirmMessage').textContent = message;
+  
+  confirmCallback = callback;
+  confirmModal.classList.add('active');
+  
+  document.getElementById('confirmYes').onclick = function() {
+    if (confirmCallback) confirmCallback();
+    fermerConfirm();
+  };
+}
+
+function fermerConfirm() {
+  document.getElementById('confirmModal').classList.remove('active');
+  confirmCallback = null;
+}
+
+function save() {
+  localStorage.setItem("categories", JSON.stringify(categories));
+}
+
+function afficher() {
+  container.innerHTML = "";
+
+  for (var i = 0; i < categories.length; i++) {
+    var cat = categories[i];
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var statut = cat.actif ? "✅ Active" : "❌ Inactive";
+    var icone = cat.icone || "💎";
+    
+    card.innerHTML = '<div class="icone">' + icone + '</div>' +
+                     '<h3>' + cat.nom + '</h3>' +
+                     '<p>' + cat.description + '</p>' +
+                     '<p><strong>Statut :</strong> ' + statut + '</p>' +
+                     '<p><strong>Fichier :</strong> ' + cat.lienPage + '</p>' +
+                     '<button class="edit" onclick="ouvrirModalModif(' + cat.id + ')">✏️ Modifier</button>' +
+                     '<button class="delete" onclick="supprimerAvecConfirm(' + cat.id + ')">🗑️ Supprimer</button>' +
+                     '<button class="add" onclick="gererProduits(\'' + cat.lienPage + '\')">📦 Gérer produits</button>';
+
+    container.appendChild(card);
+  }
+}
+
+function ouvrirModal() {
+  categorieEnCours = null;
+  formTitle.textContent = "Ajouter une catégorie";
+  categoryForm.reset();
+  modalForm.classList.add("active");
+}
+
+function ouvrirModalModif(id) {
+  for (var i = 0; i < categories.length; i++) {
+    if (categories[i].id === id) {
+      categorieEnCours = categories[i];
+      break;
+    }
+  }
+  
+  if (!categorieEnCours) return;
+  
+  formTitle.textContent = "Modifier la catégorie";
+  document.getElementById("nom").value = categorieEnCours.nom;
+  document.getElementById("description").value = categorieEnCours.description;
+  document.getElementById("icone").value = categorieEnCours.icone;
+  document.getElementById("lienPage").value = categorieEnCours.lienPage.replace('.html', '');
+  
+  modalForm.classList.add("active");
+}
+
+function fermerModal() {
+  modalForm.classList.remove("active");
+  categoryForm.reset();
+  categorieEnCours = null;
+}
+
+addBtn.onclick = ouvrirModal;
+
+categoryForm.onsubmit = function(e) {
+  e.preventDefault();
+  
+  var nom = document.getElementById("nom").value;
+  var description = document.getElementById("description").value;
+  var icone = document.getElementById("icone").value || "💎";
+  var lienPage = document.getElementById("lienPage").value;
+  
+  if (!lienPage.endsWith('.html')) {
+    lienPage = lienPage + '.html';
+  }
+  
+  if (categorieEnCours) {
+    categorieEnCours.nom = nom;
+    categorieEnCours.description = description;
+    categorieEnCours.icone = icone;
+    categorieEnCours.lienPage = lienPage;
+    
+    afficherNotification("Catégorie modifiée avec succès !", "success");
+  } else {
+    var nouvelleCategorie = {
+      id: Date.now(),
+      nom: nom,
+      icone: icone,
+      description: description,
+      lienPage: lienPage,
+      actif: true
+    };
+    
+    categories.push(nouvelleCategorie);
+    
+    var cleCategorie = lienPage.replace('.html', '') + 's';
+    localStorage.setItem(cleCategorie, JSON.stringify([]));
+    
+    afficherNotification("Catégorie ajoutée avec succès ! Vous pouvez maintenant gérer ses produits.", "success");
+  }
+  
+  save();
+  afficher();
+  fermerModal();
+};
+
+function supprimerAvecConfirm(id) {
+  afficherConfirm(
+    "Confirmer la suppression",
+    "Voulez-vous vraiment supprimer cette catégorie ?",
+    function() {
+      supprimer(id);
+    }
+  );
+}
+
+function supprimer(id) {
+  var nouvellesCategories = [];
+  
+  for (var i = 0; i < categories.length; i++) {
+    if (categories[i].id !== id) {
+      nouvellesCategories.push(categories[i]);
+    }
+  }
+  
+  categories = nouvellesCategories;
+  save();
+  afficher();
+  afficherNotification("Catégorie supprimée avec succès !", "success");
+}
+
+function gererProduits(lienPage) {
+  window.location.href = lienPage;
+}
+
+modalForm.onclick = function(e) {
+  if (e.target === modalForm) {
+    fermerModal();
+  }
+};
+
+document.getElementById('confirmModal').onclick = function(e) {
+  if (e.target === this) {
+    fermerConfirm();
+  }
+};
+
+afficher();
+</script>
+
+</body>
+</html>
